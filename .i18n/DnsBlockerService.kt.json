@@ -1,0 +1,9 @@
+{
+  "file": "app/src/main/java/com/veygax/eventhorizon/system/DnsBlockerService.kt",
+  "replacements": [
+    { "en": " Kill Switch", "zh": " 断网开关" },
+    { "en": "EventHorizon Kill Switch", "zh": "EventHorizon 断网开关" },
+    { "en": "Internet access is temporarily blocked.", "zh": "网络访问已暂时被阻断" },
+    { "en": "Kill Switch Service", "zh": "断网开关服务" }
+  ]
+}

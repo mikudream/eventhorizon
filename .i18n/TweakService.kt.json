@@ -1,0 +1,10 @@
+{
+  "file": "app/src/main/java/com/veygax/eventhorizon/system/TweakService.kt",
+  "replacements": [
+    { "en": "EventHorizon Background Tweaks", "zh": "EventHorizon 后台调整项" },
+    { "en": "Runs persistent root tweaks like LED, CPU frequency locks, and app interception.", "zh": "运行常驻的 Root 调整项，如 LED、CPU 频率锁定与应用拦截" },
+    { "en": "Persistent tweaks are being managed.", "zh": "正在管理常驻调整项" },
+    { "en": "EventHorizon Tweaks Active", "zh": "EventHorizon 调整项运行中" },
+    { "en": "Stop All Tweaks", "zh": "停止全部调整" }
+  ]
+}

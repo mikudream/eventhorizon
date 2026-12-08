@@ -66,10 +66,10 @@ fun LedColorScreen() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Custom LED Color") },
+                title = { Text("自定义 LED 颜色") },
                 navigationIcon = {
                     IconButton(onClick = { activity?.finish() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -91,9 +91,9 @@ fun LedColorScreen() {
                     .background(color = currentColor, shape = MaterialTheme.shapes.medium)
             )
 
-            ColorSlider(label = "Red", value = red, onValueChange = { red = it }, color = Color.Red)
-            ColorSlider(label = "Green", value = green, onValueChange = { green = it }, color = Color.Green)
-            ColorSlider(label = "Blue", value = blue, onValueChange = { blue = it }, color = Color.Blue)
+            ColorSlider(label = "红", value = red, onValueChange = { red = it }, color = Color.Red)
+            ColorSlider(label = "绿", value = green, onValueChange = { green = it }, color = Color.Green)
+            ColorSlider(label = "蓝", value = blue, onValueChange = { blue = it }, color = Color.Blue)
 
             Spacer(modifier = Modifier.weight(1f))
 
@@ -120,7 +120,7 @@ fun LedColorScreen() {
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Set Color")
+                Text("设置颜色")
             }
         }
     }
@@ -129,7 +129,7 @@ fun LedColorScreen() {
 @Composable
 fun ColorSlider(label: String, value: Float, onValueChange: (Float) -> Unit, color: Color) {
     Column {
-        Text(text = "$label: ${value.toInt()}", style = MaterialTheme.typography.bodyLarge)
+        Text(text = "$label：${value.toInt()}", style = MaterialTheme.typography.bodyLarge)
         Slider(
             value = value,
             onValueChange = onValueChange,

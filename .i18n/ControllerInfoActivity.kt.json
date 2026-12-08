@@ -1,0 +1,18 @@
+{
+  "file": "app/src/main/java/com/veygax/eventhorizon/ui/activities/ControllerInfoActivity.kt",
+  "replacements": [
+    { "en": "Controller Management", "zh": "手柄管理" },
+    { "en": "Back", "zh": "返回" },
+    { "en": "Refresh", "zh": "刷新" },
+    { "en": "Scanning and pairing $alias (15s timeout)...", "zh": "正在扫描并配对 $alias（15 秒超时）…" },
+    { "en": "Model: $it", "zh": "型号：$it" },
+    { "en": "ID: $it", "zh": "ID：$it" },
+    { "en": "Serial: $it", "zh": "序列号：$it" },
+    { "en": "Firmware: $it", "zh": "固件：$it" },
+    { "en": "Battery: $it%", "zh": "电量：$it%" },
+    { "en": "Unpair Controller", "zh": "解除手柄配对" },
+    { "en": "No device paired to this slot.", "zh": "此槽位未配对设备" },
+    { "en": "Scan & Pair", "zh": "扫描并配对" },
+    { "en": "Unknown Slot", "zh": "未知槽位" }
+  ]
+}

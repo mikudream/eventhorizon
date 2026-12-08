@@ -1,0 +1,10 @@
+{
+  "file": "app/src/main/java/com/veygax/eventhorizon/core/UpdateManager.kt",
+  "replacements": [
+    { "en": "Starting download…", "zh": "开始下载…" },
+    { "en": "Download complete. Installing…", "zh": "下载完成，正在安装…" },
+    { "en": "Installation failed (root). See logs for details.", "zh": "安装失败（Root），详情见日志" },
+    { "en": "Prompting system installer…", "zh": "正在唤起系统安装器…" },
+    { "en": "An error occurred: ${e.message}", "zh": "发生错误：${e.message}" }
+  ]
+}

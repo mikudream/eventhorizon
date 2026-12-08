@@ -98,18 +98,18 @@ fun ControllerInfoScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Controller Management") },
+                title = { Text("手柄管理") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = "返回"
                         )
                     }
                 },
                 actions = {
                     IconButton(onClick = { refreshData() }, enabled = !isLoading) {
-                        Icon(imageVector = Icons.Default.Refresh, contentDescription = "Refresh")
+                        Icon(imageVector = Icons.Default.Refresh, contentDescription = "刷新")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -145,7 +145,7 @@ fun ControllerInfoScreen(
                             onPair = { alias ->
                                 coroutineScope.launch {
                                     isLoading = true
-                                    Toast.makeText(context, "Scanning and pairing $alias (15s timeout)...", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "正在扫描并配对 $alias（15 秒超时）…", Toast.LENGTH_SHORT).show()
                                     actions.runControllerCommand("rstest scanAndPair $alias 15000")
                                     refreshData()
                                 }
@@ -215,11 +215,11 @@ fun ControllerCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             if (controller.isPaired) {
-                controller.model?.let { Text("Model: $it", style = MaterialTheme.typography.bodyMedium) }
-                controller.id?.let { Text("ID: $it", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace) }
-                controller.serial?.let { Text("Serial: $it", style = MaterialTheme.typography.bodyMedium) }
-                controller.firmware?.let { Text("Firmware: $it", style = MaterialTheme.typography.bodyMedium) }
-                controller.battery?.let { Text("Battery: $it%", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
+                controller.model?.let { Text("型号：$it", style = MaterialTheme.typography.bodyMedium) }
+                controller.id?.let { Text("ID：$it", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace) }
+                controller.serial?.let { Text("序列号：$it", style = MaterialTheme.typography.bodyMedium) }
+                controller.firmware?.let { Text("固件：$it", style = MaterialTheme.typography.bodyMedium) }
+                controller.battery?.let { Text("电量：$it%", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
                 
                 Spacer(modifier = Modifier.height(12.dp))
                 if (isActionableAlias) {
@@ -228,18 +228,18 @@ fun ControllerCard(
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Unpair Controller")
+                        Text("解除手柄配对")
                     }
                 }
             } else {
-                Text("No device paired to this slot.", style = MaterialTheme.typography.bodyMedium, color = Color.Gray)
+                Text("此槽位未配对设备", style = MaterialTheme.typography.bodyMedium, color = Color.Gray)
                 Spacer(modifier = Modifier.height(12.dp))
                 if (isActionableAlias) {
                     Button(
                         onClick = { onPair(alias) },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Scan & Pair")
+                        Text("扫描并配对")
                     }
                 }
             }
@@ -258,7 +258,7 @@ fun parseRstestOutput(output: String): List<ControllerDevice> {
 
         if (line.contains("<none>")) {
             val typeId = Regex("""deviceType:\s*(\d+)""").find(line)?.groupValues?.get(1) ?: ""
-            val typeName = Regex("""\(([^)]+)\)""").find(line)?.groupValues?.get(1) ?: "Unknown Slot"
+            val typeName = Regex("""\(([^)]+)\)""").find(line)?.groupValues?.get(1) ?: "未知槽位"
             devices.add(
                 ControllerDevice(
                     typeId = typeId,
@@ -271,7 +271,7 @@ fun parseRstestOutput(output: String): List<ControllerDevice> {
             val typeId = Regex("""deviceType:\s*(\d+)""").find(line)?.groupValues?.get(1) ?: ""
             val typeName = Regex("""\((LeftHand|RightHand)\)""").find(line)?.groupValues?.get(1)
                 ?: Regex("""deviceType:\s*\d+\s+\(([^)]+)\)""").find(line)?.groupValues?.get(1)
-                ?: "Unknown Slot"
+                ?: "未知槽位"
 
             val modelName = Regex("""model:\s*\d+\s+\(([^)]+)\)""").find(line)?.groupValues?.get(1)
                 ?: Regex("""model:\s*(\d+)""").find(line)?.groupValues?.get(1)

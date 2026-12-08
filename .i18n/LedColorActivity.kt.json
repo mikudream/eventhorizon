@@ -1,0 +1,12 @@
+{
+  "file": "app/src/main/java/com/veygax/eventhorizon/ui/activities/LedColorActivity.kt",
+  "replacements": [
+    { "en": "Custom LED Color", "zh": "自定义 LED 颜色" },
+    { "en": "Back", "zh": "返回" },
+    { "en": "Red", "zh": "红" },
+    { "en": "Green", "zh": "绿" },
+    { "en": "Blue", "zh": "蓝" },
+    { "en": "$label: ${value.toInt()}", "zh": "$label：${value.toInt()}" },
+    { "en": "Set Color", "zh": "设置颜色" }
+  ]
+}

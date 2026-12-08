@@ -44,7 +44,7 @@
         <activity
             android:name=".ui.activities.TweaksActivity"
             android:exported="false"
-            android:label="AIO Tweaks"
+            android:label="全部调整"
             android:theme="@style/Theme.Eventhorizon" />
 
         <activity 
@@ -54,32 +54,32 @@
         <activity
             android:name=".ui.activities.AppsActivity"
             android:exported="false"
-            android:label="Install Apps"
+            android:label="安装应用"
             android:theme="@style/Theme.Eventhorizon" />
 
         <activity
             android:name=".ui.activities.LedColorActivity"
             android:exported="false"
-            android:label="Custom LED Color"
+            android:label="自定义 LED 颜色"
             android:theme="@style/Theme.Eventhorizon" />
 
         <activity
             android:name=".ui.activities.TerminalActivity"
             android:exported="false"
-            android:label="Root Terminal"
+            android:label="Root 终端"
             android:theme="@style/Theme.Eventhorizon"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.activities.DomainBlockerActivity"
             android:exported="false"
-            android:label="Domain Blocker"
+            android:label="域名拦截"
             android:theme="@style/Theme.Eventhorizon" />
 
         <activity
             android:name=".ui.activities.ControllerInfoActivity"
             android:exported="false"
-            android:label="Controllers"
+            android:label="手柄"
             android:theme="@style/Theme.Eventhorizon" />
 
         <service

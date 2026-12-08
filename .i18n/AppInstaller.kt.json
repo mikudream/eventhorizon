@@ -1,0 +1,17 @@
+{
+  "file": "app/src/main/java/com/veygax/eventhorizon/core/AppInstaller.kt",
+  "replacements": [
+    { "en": "Finding latest release...", "zh": "正在查找最新版本…" },
+    { "en": "Error: No APK found in the latest release.", "zh": "错误：最新版本中未找到 APK" },
+    { "en": "Downloading $repo...", "zh": "正在下载 $repo…" },
+    { "en": "Installing...", "zh": "正在安装…" },
+    { "en": "$repo installed successfully!", "zh": "$repo 安装成功！" },
+    { "en": "Installation failed.", "zh": "安装失败" },
+    { "en": "An error occurred: ${e.message}", "zh": "发生错误：${e.message}" },
+    { "en": "Downloading $appName...", "zh": "正在下载 $appName…" },
+    { "en": "$appName installed successfully!", "zh": "$appName 安装成功！" },
+    { "en": "Preparing file for installation...", "zh": "正在准备安装文件…" },
+    { "en": "Error: Could not read selected file.", "zh": "错误：无法读取所选文件" },
+    { "en": "Installation failed. Output: ${result.take(500)}...", "zh": "安装失败，输出：${result.take(500)}…" }
+  ]
+}

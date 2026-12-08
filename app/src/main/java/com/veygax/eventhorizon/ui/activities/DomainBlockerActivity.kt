@@ -26,6 +26,19 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+// 分类的英文名同时用作 SharedPreferences 键和 hosts 注释，不能直接翻译，
+// 仅在显示层做中文映射。
+private fun categoryDisplayName(categoryName: String): String = when (categoryName) {
+    "Telemetry / Analytics" -> "遥测 / 分析"
+    "Presence / Social" -> "在线状态 / 社交"
+    "Auth / Account" -> "认证 / 账户"
+    "Store / Entitlements" -> "商店 / 权益"
+    "Updates / Firmware" -> "更新 / 固件"
+    "Media / Streaming" -> "媒体 / 流媒体"
+    "Misc Backend / Services" -> "其他后端 / 服务"
+    else -> categoryName
+}
+
 class DomainBlockerActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,10 +90,10 @@ fun DomainBlockerScreen(onNavigateBack: () -> Unit) {
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("Domain Blocker") },
+                title = { Text("域名拦截") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -109,14 +122,14 @@ fun DomainBlockerScreen(onNavigateBack: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Master Switch", style = MaterialTheme.typography.titleLarge)
+                        Text("总开关", style = MaterialTheme.typography.titleLarge)
                         Text(
-                            text = if (isMasterEnabled) "Blocker is Active" else "Blocker is Disabled",
+                            text = if (isMasterEnabled) "拦截已启用" else "拦截已禁用",
                             style = MaterialTheme.typography.bodyMedium
                         )
                         if (isUnlockedBootloader) {
                             Text(
-                                text = "Toggling this will perform a reboot.",
+                                text = "切换此项将重启设备",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error,
                                 fontWeight = FontWeight.Bold
@@ -136,16 +149,16 @@ fun DomainBlockerScreen(onNavigateBack: () -> Unit) {
                                         if (success) {
                                             if (isUnlockedBootloader) {
                                                 sharedPrefs.edit().putBoolean("cycle_wifi_on_boot", true).apply()
-                                                snackbarHostState.showSnackbar("Module installed — rebooting device")
+                                                snackbarHostState.showSnackbar("模块已安装 — 正在重启设备")
                                                 withContext(Dispatchers.IO) {
                                                     delay(500)
                                                     RootUtils.runAsRoot("reboot")
                                                 }
                                             } else {
-                                                snackbarHostState.showSnackbar("Blocker enabled & hosts applied")
+                                                snackbarHostState.showSnackbar("拦截已启用，hosts 已应用")
                                             }
                                         } else {
-                                            snackbarHostState.showSnackbar("Failed to apply hosts file")
+                                            snackbarHostState.showSnackbar("应用 hosts 文件失败")
                                         }
                                     }
                                 } else {
@@ -153,16 +166,16 @@ fun DomainBlockerScreen(onNavigateBack: () -> Unit) {
                                     withContext(Dispatchers.Main) {
                                         if (success) {
                                             if (isUnlockedBootloader) {
-                                                snackbarHostState.showSnackbar("Module disabled — rebooting device")
+                                                snackbarHostState.showSnackbar("模块已禁用 — 正在重启设备")
                                                 withContext(Dispatchers.IO) {
                                                     delay(500)
                                                     RootUtils.runAsRoot("reboot")
                                                 }
                                             } else {
-                                                snackbarHostState.showSnackbar("Blocker disabled")
+                                                snackbarHostState.showSnackbar("拦截已禁用")
                                             }
                                         } else {
-                                            snackbarHostState.showSnackbar("Failed to disable blocker")
+                                            snackbarHostState.showSnackbar("禁用拦截失败")
                                         }
                                     }
                                 }
@@ -199,20 +212,20 @@ fun DomainBlockerScreen(onNavigateBack: () -> Unit) {
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = categoryName,
+                                    text = categoryDisplayName(categoryName),
                                     fontWeight = FontWeight.Bold,
                                     color = if (isHighRisk) MaterialTheme.colorScheme.onErrorContainer
                                             else MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Blocks ${DomainBlockerManager.categories[categoryName]?.size ?: 0} domains",
+                                    text = "拦截 ${DomainBlockerManager.categories[categoryName]?.size ?: 0} 个域名",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (isHighRisk) MaterialTheme.colorScheme.onErrorContainer
                                             else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 if (isHighRisk) {
                                     Text(
-                                        text = "HIGH RISK: Can break login and store access.",
+                                        text = "高风险：可能导致登录与商店访问异常",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.error,
                                         fontWeight = FontWeight.Bold

@@ -21,7 +21,7 @@ object AppInstaller {
         return withContext(Dispatchers.IO) {
             try {
                 // Step 1: Find the latest APK download URL from GitHub API
-                onStatusUpdate("Finding latest release...")
+                onStatusUpdate("正在查找最新版本…")
                 val apiUrl = "https://api.github.com/repos/$owner/$repo/releases/latest"
                 val jsonText = URL(apiUrl).readText()
                 val json = JSONObject(jsonText)
@@ -49,12 +49,12 @@ object AppInstaller {
                 }
 
                 if (apkUrl == null) {
-                    onStatusUpdate("Error: No APK found in the latest release.")
+                    onStatusUpdate("错误：最新版本中未找到 APK")
                     return@withContext false
                 }
 
                 // Step 2: Download the APK
-                onStatusUpdate("Downloading $repo...")
+                onStatusUpdate("正在下载 $repo…")
                 val apkFile = File(context.cacheDir, "$repo.apk")
                 URL(apkUrl).openStream().use { input ->
                     FileOutputStream(apkFile).use { output ->
@@ -63,22 +63,22 @@ object AppInstaller {
                 }
 
                 // Step 3: Install the APK using root
-                onStatusUpdate("Installing...")
+                onStatusUpdate("正在安装…")
                 val result = RootUtils.runAsRoot("pm install -r \"${apkFile.absolutePath}\"")
 
                 // Step 4: Cleanup
                 apkFile.delete()
 
                 if (result.contains("Success")) {
-                    onStatusUpdate("$repo installed successfully!")
+                    onStatusUpdate("$repo 安装成功！")
                     return@withContext true
                 } else {
-                    onStatusUpdate("Installation failed.")
+                    onStatusUpdate("安装失败")
                     return@withContext false
                 }
 
             } catch (e: Exception) {
-                onStatusUpdate("An error occurred: ${e.message}")
+                onStatusUpdate("发生错误：${e.message}")
                 e.printStackTrace()
                 return@withContext false
             }
@@ -94,7 +94,7 @@ object AppInstaller {
     ): Boolean {
         return withContext(Dispatchers.IO) {
             try {
-                onStatusUpdate("Downloading $appName...")
+                onStatusUpdate("正在下载 $appName…")
                 val apkFile = File(context.cacheDir, "$appName.apk")
                 URL(apkUrl).openStream().use { input ->
                     FileOutputStream(apkFile).use { output ->
@@ -102,19 +102,19 @@ object AppInstaller {
                     }
                 }
 
-                onStatusUpdate("Installing...")
+                onStatusUpdate("正在安装…")
                 val result = RootUtils.runAsRoot("pm install -r \"${apkFile.absolutePath}\"")
                 apkFile.delete()
 
                 if (result.contains("Success")) {
-                    onStatusUpdate("$appName installed successfully!")
+                    onStatusUpdate("$appName 安装成功！")
                     return@withContext true
                 } else {
-                    onStatusUpdate("Installation failed.")
+                    onStatusUpdate("安装失败")
                     return@withContext false
                 }
             } catch (e: Exception) {
-                onStatusUpdate("An error occurred: ${e.message}")
+                onStatusUpdate("发生错误：${e.message}")
                 e.printStackTrace()
                 return@withContext false
             }
@@ -130,7 +130,7 @@ object AppInstaller {
         return withContext(Dispatchers.IO) {
             var apkFile: File? = null
             try {
-                onStatusUpdate("Preparing file for installation...")
+                onStatusUpdate("正在准备安装文件…")
                 apkFile = File(context.cacheDir, "${appName}_temp.apk")
                 context.contentResolver.openInputStream(apkUri)?.use { input ->
                     FileOutputStream(apkFile).use { output ->
@@ -139,23 +139,23 @@ object AppInstaller {
                 }
 
                 if (apkFile == null || !apkFile.exists()) {
-                    onStatusUpdate("Error: Could not read selected file.")
+                    onStatusUpdate("错误：无法读取所选文件")
                     return@withContext false
                 }
 
-                onStatusUpdate("Installing...")
+                onStatusUpdate("正在安装…")
                 val result = RootUtils.runAsRoot("pm install -r \"${apkFile.absolutePath}\"")
                 apkFile.delete()
 
                 if (result.contains("Success")) {
-                    onStatusUpdate("$appName installed successfully!")
+                    onStatusUpdate("$appName 安装成功！")
                     return@withContext true
                 } else {
-                    onStatusUpdate("Installation failed. Output: ${result.take(500)}...")
+                    onStatusUpdate("安装失败，输出：${result.take(500)}…")
                     return@withContext false
                 }
             } catch (e: Exception) {
-                onStatusUpdate("An error occurred: ${e.message}")
+                onStatusUpdate("发生错误：${e.message}")
                 e.printStackTrace()
                 apkFile?.delete()
                 return@withContext false

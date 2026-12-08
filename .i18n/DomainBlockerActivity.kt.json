@@ -1,0 +1,19 @@
+{
+  "file": "app/src/main/java/com/veygax/eventhorizon/ui/activities/DomainBlockerActivity.kt",
+  "replacements": [
+    { "en": "Domain Blocker", "zh": "域名拦截" },
+    { "en": "Back", "zh": "返回" },
+    { "en": "Master Switch", "zh": "总开关" },
+    { "en": "Blocker is Active", "zh": "拦截已启用" },
+    { "en": "Blocker is Disabled", "zh": "拦截已禁用" },
+    { "en": "Toggling this will perform a reboot.", "zh": "切换此项将重启设备" },
+    { "en": "Module installed — rebooting device", "zh": "模块已安装 — 正在重启设备" },
+    { "en": "Blocker enabled & hosts applied", "zh": "拦截已启用，hosts 已应用" },
+    { "en": "Failed to apply hosts file", "zh": "应用 hosts 文件失败" },
+    { "en": "Module disabled — rebooting device", "zh": "模块已禁用 — 正在重启设备" },
+    { "en": "Blocker disabled", "zh": "拦截已禁用" },
+    { "en": "Failed to disable blocker", "zh": "禁用拦截失败" },
+    { "en": "Blocks ${DomainBlockerManager.categories[categoryName]?.size ?: 0} domains", "zh": "拦截 ${DomainBlockerManager.categories[categoryName]?.size ?: 0} 个域名" },
+    { "en": "HIGH RISK: Can break login and store access.", "zh": "高风险：可能导致登录与商店访问异常" }
+  ]
+}

@@ -175,22 +175,22 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
     // --- APK Installer ---
     val localApkInstallAction: suspend (Context, (String) -> Unit, Uri?) -> Unit = { ctx, onStatus, uri ->
         uri?.let { fileUri ->
-            AppInstaller.installFromUri(ctx, fileUri, "Local APK", onStatus)
-        } ?: onStatus("Error: File not found")
+            AppInstaller.installFromUri(ctx, fileUri, "本地 APK", onStatus)
+        } ?: onStatus("错误：未找到文件")
     }
 
     // --- List of apps to be displayed ---
     val appList = listOf(
         AppInfo(
-            title = "Install APK",
-            description = "Use the Android file manager to select and install an APK file from your device",
+            title = "安装 APK",
+            description = "通过 Android 文件管理器选择并安装设备上的 APK 文件",
             packageName = "com.veygax.eventhorizon.localapkinstaller",
             type = AppInstallType.FILE_PICKER,
             installAction = localApkInstallAction
         ),
         AppInfo(
-            title = "App Manager",
-            description = "A full-featured package manager and viewer for Android",
+            title = "应用管理器",
+            description = "功能完整的 Android 软件包管理器与查看器",
             packageName = "io.github.muntashirakon.AppManager",
             githubOwner = "MuntashirAkon",
             githubRepo = "AppManager",
@@ -199,8 +199,8 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
             }
         ),
         AppInfo(
-            title = "Dock Editor",
-            description = "A simple tool for the Quest 3/3s that allows you to edit the pinned applications on the dock",
+            title = "Dock 编辑器",
+            description = "面向 Quest 3/3s 的简易工具，可编辑 Dock 上固定的应用",
             packageName = "com.lumi.dockeditor",
             githubOwner = "Lumince",
             githubRepo = "DockEditor",
@@ -210,7 +210,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
         ),
         AppInfo(
             title = "Shizuku",
-            description = "Lets other apps use system-level features by giving them elevated permissions",
+            description = "让其他应用通过提权使用系统级功能",
             packageName = "moe.shizuku.privileged.api",
             githubOwner = "RikkaApps",
             githubRepo = "Shizuku",
@@ -220,7 +220,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
         ),
         AppInfo(
             title = "MiXplorer",
-            description = "Root File Explorer",
+            description = "Root 文件管理器",
             packageName = "com.mixplorer",
             githubOwner = "driftywinds",
             githubRepo = "mixplorer-releases",
@@ -236,7 +236,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
             appList.forEach { app ->
                 // Use the sanitizer here
                 val version = sanitizeVersionString(getInstalledVersion(app.packageName, packageManager))
-                val statusText = if (version != null) "Installed (v$version)" else "Ready"
+                val statusText = if (version != null) "已安装（v$version）" else "就绪"
                 this[app.packageName] = AppItemState(status = statusText, isProcessing = false, currentVersion = version)
             }
         }
@@ -269,7 +269,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
                                 appStates[app.packageName] = appStates[app.packageName]!!.copy(
                                     hasUpdate = true,
                                     latestVersion = latestVersion,
-                                    status = "Update Available ($latestVersion)"
+                                    status = "有可用更新（$latestVersion）"
                                 )
                             }
                         }
@@ -284,7 +284,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
     // Helper to refresh installation status after action
     val refreshStatus: (String) -> Unit = { packageName ->
         val version = getInstalledVersion(packageName, packageManager)
-        val statusText = if (version != null) "Installed (v$version)" else "Ready"
+        val statusText = if (version != null) "已安装（v$version）" else "就绪"
         appStates[packageName] = appStates[packageName]?.copy(
             status = statusText,
             isProcessing = false,
@@ -300,7 +300,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
             selectedAppToInstall?.let { appInfo ->
                 val packageName = appInfo.packageName
 
-                appStates[packageName] = appStates[packageName]!!.copy(status = "Starting Installation...", isProcessing = true)
+                appStates[packageName] = appStates[packageName]!!.copy(status = "正在开始安装…", isProcessing = true)
                 coroutineScope.launch {
                     appInfo.installAction(context, { newStatus ->
                         appStates[packageName] = appStates[packageName]!!.copy(status = newStatus, isProcessing = true)
@@ -369,10 +369,10 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
     if (showRestartDialog) {
         AlertDialog(
             onDismissRequest = { showRestartDialog = false },
-            title = { Text("Restart Required") },
+            title = { Text("需要重启") },
             text = { Text(restartDialogContent.first) },
-            confirmButton = { Button(onClick = { restartDialogContent.second(); showRestartDialog = false }) { Text("Confirm") } },
-            dismissButton = { Button(onClick = { showRestartDialog = false }) { Text("Cancel") } }
+            confirmButton = { Button(onClick = { restartDialogContent.second(); showRestartDialog = false }) { Text("确认") } },
+            dismissButton = { Button(onClick = { showRestartDialog = false }) { Text("取消") } }
         )
     }
 
@@ -386,10 +386,10 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Apps") },
+                title = { Text("应用") },
                 navigationIcon = {
                     IconButton(onClick = { activity?.finish() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -399,7 +399,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
             )
         }
     ) { innerPadding ->
-        val tabTitles = listOf("Launch", "Install", "Uninstall")
+        val tabTitles = listOf("启动", "安装", "卸载")
         val initialAppPage = sharedPrefs.getInt("last_app_tab", 0)
         val pagerState = rememberPagerState(
             initialPage = initialAppPage,
@@ -445,18 +445,18 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
                     when (page) {
                         0 -> {
                             item {
-                                AppCard("Dogfood Hub", "Enables the hidden Dogfood Hub for experimental features") {
+                                AppCard("Dogfood Hub", "启用隐藏的 Dogfood Hub 以使用实验性功能") {
                                     Column(horizontalAlignment = Alignment.End) {
                                         Switch(checked = isDogfoodEnabled, onCheckedChange = { isEnabled ->
                                             restartDialogContent = if (isEnabled) {
-                                                Pair("This will restart your device's interface. After it reloads, please open this app again to complete the second step automatically.") {
+                                                Pair("这将重启设备界面。重新加载后，请再次打开本应用以自动完成第二步。") {
                                                     coroutineScope.launch {
                                                         sharedPrefs.edit().putBoolean("dogfood_pending_step2", true).apply()
                                                         RootUtils.runAsRoot(LaunchCommands.ENABLE_DOGFOOD_STEP_1)
                                                     }
                                                 }
                                             } else {
-                                                Pair("This will disable the Dogfood Hub and restart your device's interface") {
+                                                Pair("这将禁用 Dogfood Hub 并重启设备界面") {
                                                     coroutineScope.launch { RootUtils.runAsRoot(LaunchCommands.DISABLE_DOGFOOD_HUB) }
                                                 }
                                             }
@@ -466,41 +466,41 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
                                         Button(
                                             onClick = { coroutineScope.launch { RootUtils.runAsRoot(LaunchCommands.LAUNCH_DOGFOOD_HUB) } },
                                             enabled = isDogfoodEnabled
-                                        ) { Text("Launch") }
+                                        ) { Text("启动") }
                                     }
                                 }
                             }
                             item {
-                                AppCard("Shell Debug", "Launches employee only debug configuration") {
+                                AppCard("Shell 调试", "启动仅限内部员工使用的调试配置") {
                                     Button(onClick = {
                                         coroutineScope.launch { 
                                             RootUtils.runAsRoot(LaunchCommands.LAUNCH_SHELL_DEBUG) 
                                         }
                                     }) { 
-                                        Text("Launch") 
+                                        Text("启动") 
                                     }
                                 }
                             }
                             item {
-                                AppCard("Android Settings", "Launches the Android settings app") {
+                                AppCard("Android 设置", "启动 Android 设置应用") {
                                     Button(onClick = {
                                         coroutineScope.launch { RootUtils.runAsRoot(LaunchCommands.LAUNCH_ANDROID_SETTINGS) }
-                                    }) { Text("Launch") }
+                                    }) { Text("启动") }
                                 }
                             }
                             item {
-                                AppCard("Android File Manager", "Launches the Android file manager") {
+                                AppCard("Android 文件管理器", "启动 Android 文件管理器") {
                                     Button(onClick = {
                                         coroutineScope.launch { RootUtils.runAsRoot(LaunchCommands.LAUNCH_FILE_MANAGER) }
-                                    }) { Text("Launch") }
+                                    }) { Text("启动") }
                                 }
                             }
                             item {
-                                AppCard("Start App on Boot",
-                                    "Select an app to automatically launch on boot\nCurrent: ${if (appToLaunchOnBoot.isNullOrBlank()) "Meta Store (Default)" else appToLaunchOnBoot}") {
+                                AppCard("开机自启应用",
+                                    "选择开机时自动启动的应用\n当前：${if (appToLaunchOnBoot.isNullOrBlank()) "Meta 商店（默认）" else appToLaunchOnBoot}") {
                                     Row {
                                         val isAppSelected = !appToLaunchOnBoot.isNullOrBlank()
-                                        val buttonText = if (isAppSelected) "Clear" else "Select"
+                                        val buttonText = if (isAppSelected) "清除" else "选择"
 
                                         Button(
                                             onClick = {
@@ -520,7 +520,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
 
                         1 -> {
                             items(appList) { app ->
-                                val state = appStates[app.packageName] ?: AppItemState("Ready", false)
+                                val state = appStates[app.packageName] ?: AppItemState("就绪", false)
                                 val isInstalling = state.isProcessing
                                 val isInstalled = state.currentVersion != null
                                 val hasUpdate = state.hasUpdate
@@ -532,12 +532,12 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
                                     status = status
                                 ) {
                                     val buttonText = when {
-                                        isInstalling -> "Processing..."
-                                        hasUpdate -> "Update"
-                                        isInstalled -> "Launch"
-                                        app.type == AppInstallType.MANUAL_LINK -> "Open Link"
-                                        app.type == AppInstallType.FILE_PICKER -> "Select"
-                                        else -> "Install"
+                                        isInstalling -> "处理中…"
+                                        hasUpdate -> "更新"
+                                        isInstalled -> "启动"
+                                        app.type == AppInstallType.MANUAL_LINK -> "打开链接"
+                                        app.type == AppInstallType.FILE_PICKER -> "选择"
+                                        else -> "安装"
                                     }
 
                                     Button(
@@ -559,7 +559,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
                                                 apkPickerLauncher.launch("*/*")
                                             } else {
                                                 // Standard Install/Update Logic
-                                                appStates[app.packageName] = state.copy(status = "Starting...", isProcessing = true)
+                                                appStates[app.packageName] = state.copy(status = "正在开始…", isProcessing = true)
                                                 coroutineScope.launch {
                                                     app.installAction(context, { newStatus ->
                                                         appStates[app.packageName] = appStates[app.packageName]!!.copy(status = newStatus, isProcessing = true)
@@ -580,8 +580,8 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
                         2 -> {
                             item {
                                 AppCard(
-                                    title = "Prevent Auto-Installs",
-                                    description = "Stops the auto installation of default meta apps."
+                                    title = "阻止自动安装",
+                                    description = "阻止默认 Meta 应用被自动安装"
                                 ) {
                                     Switch(
                                         checked = isPreventAutoInstallEnabled,
@@ -609,7 +609,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
                                 if (uninstallableApps.isEmpty() && !isRefreshingUninstallList) {
                                     item {
                                         Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-                                            Text("No default apps found to uninstall.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            Text("未发现可卸载的默认应用", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
                                     }
                                 } else {
@@ -645,7 +645,7 @@ fun AppsScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils.run
                                                     },
                                                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                                                 ) {
-                                                    Text("Uninstall")
+                                                    Text("卸载")
                                                 }
                                             }
                                         }
@@ -698,7 +698,7 @@ fun LaunchStartAppOnBootDialog(
             val defaultIcon = context.getDrawable(android.R.drawable.sym_def_app_icon)!!
 
             if (output.contains("Execution failed") || output.contains("ERROR:")) {
-                errorMessage = "Failed to run command with root. Falling back to non-root method."
+                errorMessage = "Root 命令执行失败，正在回退到非 Root 方式"
                 Log.e("SideloadedAppDialog", "Root command failed: $output")
 
                 val installedApps = pm.getInstalledApplications(0)
@@ -724,7 +724,7 @@ fun LaunchStartAppOnBootDialog(
                 }.sortedBy { it.second }
             }
         } catch (e: Exception) {
-            errorMessage = "An unexpected error occurred: ${e.message}"
+            errorMessage = "发生意外错误：${e.message}"
             Log.e("SideloadedAppDialog", "Exception during app fetching: ${e.message}")
         } finally {
             isLoading = false
@@ -733,7 +733,7 @@ fun LaunchStartAppOnBootDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Select App to Launch on Boot") },
+        title = { Text("选择开机自启的应用") },
         text = {
             Column(modifier = Modifier.heightIn(max = 400.dp)) {
                 if (isLoading) {
@@ -744,10 +744,10 @@ fun LaunchStartAppOnBootDialog(
                     Text(errorMessage!!, color = MaterialTheme.colorScheme.error)
                     Spacer(modifier = Modifier.height(8.dp))
                     if (appList.isEmpty()) {
-                         Text("App list could not be loaded.")
+                         Text("无法加载应用列表")
                     }
                 } else if (appList.isEmpty()) {
-                    Text("No user-installed apps found.")
+                    Text("未发现用户安装的应用")
                 } else {
                     LazyColumn {
                         items(appList) { (icon, name, packageName) ->
@@ -777,7 +777,7 @@ fun LaunchStartAppOnBootDialog(
         },
         confirmButton = {
             Button(onClick = onDismiss) {
-                Text("Cancel")
+                Text("取消")
             }
         }
     )
@@ -801,7 +801,7 @@ fun AppSection(
             Spacer(modifier = Modifier.weight(1f))
             Icon(
                 imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                contentDescription = if (isExpanded) "Collapse" else "Expand"
+                contentDescription = if (isExpanded) "收起" else "展开"
             )
         }
         AnimatedVisibility(visible = isExpanded) {
@@ -855,9 +855,9 @@ fun AppCard(title: String, description: String, status: String, content: @Compos
             }
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Status: $status",
+                text = "状态：$status",
                 style = MaterialTheme.typography.bodySmall,
-                color = if (status.startsWith("Installed")) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                color = if (status.startsWith("已安装")) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

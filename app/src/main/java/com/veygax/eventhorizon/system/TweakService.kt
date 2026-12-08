@@ -685,10 +685,10 @@ class TweakService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 NOTIFICATION_CHANNEL_ID,
-                "EventHorizon Background Tweaks",
+                "EventHorizon 后台调整项",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Runs persistent root tweaks like LED, CPU frequency locks, and app interception."
+                description = "运行常驻的 Root 调整项，如 LED、CPU 频率锁定与应用拦截"
             }
             val manager: NotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             manager.createNotificationChannel(channel)
@@ -698,7 +698,7 @@ class TweakService : Service() {
     private fun buildNotification(): Notification {
         createNotificationChannel()
         
-        val contentText = "Persistent tweaks are being managed."
+        val contentText = "正在管理常驻调整项"
         
         val stopIntent = Intent(this, TweakService::class.java).apply {
             action = ACTION_STOP_ALL
@@ -709,11 +709,11 @@ class TweakService : Service() {
         
         // Increase Notification Persistence
         val notificationBuilder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
-            .setContentTitle("EventHorizon Tweaks Active")
+            .setContentTitle("EventHorizon 调整项运行中")
             .setContentText(contentText)
             .setSmallIcon(android.R.drawable.ic_lock_power_off) 
             .setPriority(NotificationCompat.PRIORITY_LOW)
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop All Tweaks", stopPendingIntent)
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "停止全部调整", stopPendingIntent)
             .setOngoing(true) // Makes it non-swipeable/persistent
         
         // Use the highest available priority settings

@@ -607,7 +607,7 @@ fun TweaksScreen(
     // OTA Blocker
     val initialOtaBlockerState = getInitialState("ota_blocker_running")
     var isOtaBlockerEnabled by remember { mutableStateOf(initialOtaBlockerState) }
-    var otaLiveStatus by remember { mutableStateOf("Unknown") }
+    var otaLiveStatus by remember { mutableStateOf("未知") }
 
     // OVR Platform Loader Runtime Override
     val initialOvrLoaderOverrideOnBoot = getInitialState("ovr_loader_override_on_boot", true)
@@ -722,7 +722,7 @@ fun TweaksScreen(
                             } else {
                                 Log.d("StatusChecks", "Skipping custom LED bulk check and showed snackbar.")
                                 activity.justLaunchedCustomLed = false
-                                showSnack("Custom LED started")
+                                showSnack("自定义 LED 已启动")
                             }
                             isPowerLedActive = states.isPowerLedActive
                             isMinFreqExecuting = states.isMinFreqExecuting
@@ -749,7 +749,7 @@ fun TweaksScreen(
                             val wifiManager = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
                             @Suppress("DEPRECATION")
                             val ip = Formatter.formatIpAddress(wifiManager.connectionInfo.ipAddress)
-                            wifiIpAddress = if (ip == "0.0.0.0") "Not connected to Wi-Fi" else ip
+                            wifiIpAddress = if (ip == "0.0.0.0") "未连接 Wi-Fi" else ip
 
                             val versionResult = RootUtils.runAsRoot("/data/local/tmp/frida-server --version 2>/dev/null").trim()
                             val newVersion = if (versionResult.isNotEmpty()) versionResult else null
@@ -919,10 +919,10 @@ fun TweaksScreen(
                         otaLiveStatus = statusText
                     }
                 } else {
-                    otaLiveStatus = "Waiting for listener..."
+                    otaLiveStatus = "等待监听程序…"
                 }
             } catch (e: Exception) {
-                otaLiveStatus = "Error reading status"
+                otaLiveStatus = "读取状态出错"
             }
             delay(1500) // Updates the UI every 1.5 seconds safely
         }
@@ -933,7 +933,7 @@ fun TweaksScreen(
         topBar = {
             TopAppBar(
                 title = { Text("eventhorizon AIO") },
-                navigationIcon = { IconButton(onClick = { activity.finish() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
+                navigationIcon = { IconButton(onClick = { activity.finish() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回") } },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -941,7 +941,7 @@ fun TweaksScreen(
             )
         }
     ) { innerPadding ->
-        val tabTitles = listOf("LEDs", "Utilities", "System UI", "CPU", "GPU")
+        val tabTitles = listOf("LED", "实用工具", "系统界面", "CPU", "GPU")
         val initialTweakPage = sharedPrefs.getInt("last_tweak_tab", 0)
         val pagerState = rememberPagerState(
             initialPage = initialTweakPage,
@@ -1001,13 +1001,13 @@ fun TweaksScreen(
                     when (page) {
                         0 -> {
                             item {
-                                TweakCard("Rainbow LED", "Cycles notification LED through colors") {
+                                TweakCard("彩虹 LED", "让通知 LED 循环变换颜色") {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("Run on Boot", style = MaterialTheme.typography.bodyMedium)
+                                            Text("开机自动运行", style = MaterialTheme.typography.bodyMedium)
                                             Switch(
                                                 checked = runOnBoot,
                                                 onCheckedChange = { checked ->
@@ -1021,7 +1021,7 @@ fun TweaksScreen(
                                                         customLedOnBoot = false
                                                     }
                                                     editor.apply()
-                                                    showSnack(if (checked) "Rainbow LED on Boot Enabled" else "Rainbow LED on Boot Disabled")
+                                                    showSnack(if (checked) "已启用开机彩虹 LED" else "已禁用开机彩虹 LED")
                                                 },
                                                 enabled = isRooted
                                             )
@@ -1040,30 +1040,30 @@ fun TweaksScreen(
                                                         apply()
                                                     }
                                                     activity.startTweakServiceAction(TweakService.ACTION_START_RGB)
-                                                    showSnack("Rainbow LED started")
+                                                    showSnack("彩虹 LED 已启动")
                                                 } else {
                                                     isRainbowLedActive = false
                                                     sharedPrefs.edit().putBoolean("rgb_led_is_running", false).apply()
                                                     activity.startTweakServiceAction(TweakService.ACTION_STOP_RGB)
-                                                    showSnack("Rainbow LED stopped")
+                                                    showSnack("彩虹 LED 已停止")
                                                 }
                                             },
                                             enabled = isRooted,
                                             modifier = Modifier.width(90.dp)
                                         ) {
-                                            Text(if (isRainbowLedActive) "Stop" else "Start")
+                                            Text(if (isRainbowLedActive) "停止" else "启动")
                                         }
                                     }
                                 }
                             }
                             item {
-                                TweakCard("Power Indicator LED", "Shows battery level with the LED color") {
+                                TweakCard("电量指示灯", "用 LED 颜色显示电量") {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("Run on Boot", style = MaterialTheme.typography.bodyMedium)
+                                            Text("开机自动运行", style = MaterialTheme.typography.bodyMedium)
                                             Switch(
                                                 checked = powerLedOnBoot,
                                                 onCheckedChange = { isEnabled ->
@@ -1077,7 +1077,7 @@ fun TweaksScreen(
                                                         customLedOnBoot = false
                                                     }
                                                     editor.apply()
-                                                    showSnack(if (isEnabled) "Power LED on Boot Enabled" else "Power LED on Boot Disabled")
+                                                    showSnack(if (isEnabled) "已启用开机电量指示灯" else "已禁用开机电量指示灯")
                                                 },
                                                 enabled = isRooted
                                             )
@@ -1096,30 +1096,30 @@ fun TweaksScreen(
                                                         apply()
                                                     }
                                                     activity.startTweakServiceAction(TweakService.ACTION_START_POWER_LED)
-                                                    showSnack("Power LED started")
+                                                    showSnack("电量指示灯已启动")
                                                 } else {
                                                     isPowerLedActive = false
                                                     sharedPrefs.edit().putBoolean("power_led_is_running", false).apply()
                                                     activity.startTweakServiceAction(TweakService.ACTION_STOP_POWER_LED)
-                                                    showSnack("Power LED stopped")
+                                                    showSnack("电量指示灯已停止")
                                                 }
                                             },
                                             enabled = isRooted,
                                             modifier = Modifier.width(90.dp)
                                         ) {
-                                            Text(if (isPowerLedActive) "Stop" else "Start")
+                                            Text(if (isPowerLedActive) "停止" else "启动")
                                         }
                                     }
                                 }
                             }
                             item {
-                                TweakCard("Custom LED Color", "Set a static color for the LED") {
+                                TweakCard("自定义 LED 颜色", "为 LED 设置固定颜色") {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("Run on Boot", style = MaterialTheme.typography.bodyMedium)
+                                            Text("开机自动运行", style = MaterialTheme.typography.bodyMedium)
                                             Switch(
                                                 checked = customLedOnBoot,
                                                 onCheckedChange = { isEnabled ->
@@ -1133,7 +1133,7 @@ fun TweaksScreen(
                                                         powerLedOnBoot = false
                                                     }
                                                     editor.apply()
-                                                    showSnack(if (isEnabled) "Custom LED on Boot Enabled" else "Custom LED on Boot Disabled")
+                                                    showSnack(if (isEnabled) "已启用开机自定义 LED" else "已禁用开机自定义 LED")
                                                 },
                                                 enabled = isRooted
                                             )
@@ -1144,7 +1144,7 @@ fun TweaksScreen(
                                                     isCustomLedActive = false
                                                     sharedPrefs.edit().putBoolean("custom_led_is_running", false).apply()
                                                     activity.startTweakServiceAction(TweakService.ACTION_STOP_CUSTOM_LED)
-                                                    showSnack("Custom LED stopped")
+                                                    showSnack("自定义 LED 已停止")
                                                 } else {
                                                     isCustomLedActive = true
                                                     isRainbowLedActive = false
@@ -1164,7 +1164,7 @@ fun TweaksScreen(
                                             enabled = isRooted,
                                             modifier = Modifier.width(90.dp)
                                         ) {
-                                            Text(if (isCustomLedActive) "Stop" else "Select")
+                                            Text(if (isCustomLedActive) "停止" else "选择")
                                         }
                                     }
                                 }
@@ -1174,21 +1174,21 @@ fun TweaksScreen(
                         1 -> {
                             item {
                                 TweakCard(
-                                    title = "Double-Tap Fix",
-                                    description = "Applies fix for broken Double-Tap Passthrough feature"
+                                    title = "双击透视修复",
+                                    description = "修复失效的双击透视功能"
                                 ) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("Run on Boot", style = MaterialTheme.typography.bodyMedium)
+                                            Text("开机自动运行", style = MaterialTheme.typography.bodyMedium)
                                             Switch(
                                                 checked = passthroughFixOnBoot,
                                                 onCheckedChange = { checked ->
                                                     passthroughFixOnBoot = checked
                                                     sharedPrefs.edit().putBoolean("passthrough_fix_on_boot", checked).apply()
-                                                    showSnack(if (checked) "Passthrough Fix on Boot Enabled" else "Passthrough Fix on Boot Disabled")
+                                                    showSnack(if (checked) "已启用开机透视修复" else "已禁用开机透视修复")
                                                 },
                                                 enabled = isRooted
                                             )
@@ -1203,17 +1203,17 @@ fun TweaksScreen(
                                             enabled = isRooted,
                                             modifier = Modifier.width(90.dp)
                                         ) {
-                                            Text("Apply")
+                                            Text("应用")
                                         }
                                     }
                                 }
                             }
                             if (!isRooted) {
                                 item {
-                                    TweakCard("Internet Kill Switch", "Blocks internet access on boot (No Root). This will also trigger the Domain Blocker after the reboot (Root).") {
+                                    TweakCard("断网开关", "开机时阻断网络访问（免 Root）。重启后还会启用域名拦截（需 Root）。") {
                                         Column(modifier = Modifier.width(IntrinsicSize.Max)) {
                                             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                                                Text("Enable on Boot", style = MaterialTheme.typography.bodyMedium)
+                                                Text("开机启用", style = MaterialTheme.typography.bodyMedium)
                                                 Switch(
                                                     checked = blockerOnBoot,
                                                     onCheckedChange = { checked ->
@@ -1223,13 +1223,13 @@ fun TweaksScreen(
                                                         editor.putBoolean("blocker_on_boot", checked)
                                                         editor.putBoolean("root_blocker_on_boot", checked)
                                                         editor.apply()
-                                                        showSnack(if (checked) "Blocker on Boot Enabled" else "Blocker on Boot Disabled")
+                                                        showSnack(if (checked) "已启用开机拦截" else "已禁用开机拦截")
                                                     }
                                                 )
                                             }
                                             Spacer(Modifier.height(8.dp))
                                             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                                                Text("Blocker Status", style = MaterialTheme.typography.bodyMedium)
+                                                Text("拦截状态", style = MaterialTheme.typography.bodyMedium)
                                                 Switch(
                                                     checked = isBlockerEnabled,
                                                     onCheckedChange = { isEnabled ->
@@ -1250,11 +1250,11 @@ fun TweaksScreen(
                             if (isRooted) {
                                 item {
                                     TweakCard(
-                                    	title = "Meta Domain Blocker",
+                                    	title = "Meta 域名拦截",
                                     	description = if (isUnlockedBootloader) {
-                                    		"Blocks Meta domains using magisk module"
+                                    		"使用 Magisk 模块拦截 Meta 域名"
                                     	} else {
-                                    		"Blocks Meta domains using bind mounting"
+                                    		"使用 bind mount 拦截 Meta 域名"
                                     	}
                                     ) {
                                         Column(modifier = Modifier.width(IntrinsicSize.Max)) {
@@ -1265,7 +1265,7 @@ fun TweaksScreen(
                                                     horizontalAlignment = Alignment.CenterHorizontally, 
                                                     modifier = Modifier.fillMaxWidth()
                                                 ) {
-                                                    Text("Enable on Boot", style = MaterialTheme.typography.bodyMedium)
+                                                    Text("开机启用", style = MaterialTheme.typography.bodyMedium)
                                                     Switch(
                                                         checked = isRootBlockerOnBoot,
                                                         onCheckedChange = { isEnabled ->
@@ -1275,7 +1275,7 @@ fun TweaksScreen(
                                                             editor.putBoolean("root_blocker_on_boot", isEnabled)
                                                             editor.putBoolean("blocker_on_boot", isEnabled)
                                                             editor.apply()
-                                                            showSnack(if (isEnabled) "Blocker on Boot Enabled" else "Blocker on Boot Disabled")
+                                                            showSnack(if (isEnabled) "已启用开机拦截" else "已禁用开机拦截")
                                                         },
                                                         enabled = isRooted && isRootBlockerSetup
                                                     )
@@ -1294,7 +1294,7 @@ fun TweaksScreen(
                                                     },
                                                     modifier = Modifier.fillMaxWidth()
                                                 ) {
-                                                    Text("Setup Blocker")
+                                                    Text("设置拦截")
                                                 }
                                             } else {
                                                 Row(
@@ -1305,7 +1305,7 @@ fun TweaksScreen(
                                                     Button(onClick = {
                                                         context.startActivity(Intent(context, DomainBlockerActivity::class.java))
                                                     }) {
-                                                        Text("Config")
+                                                        Text("配置")
                                                     }
                                                 }
                                             }
@@ -1315,8 +1315,8 @@ fun TweaksScreen(
                             }
                             item {
                                 TweakCard(
-                                    title = "Wireless ADB",
-                                    description = "Enables connecting to ADB over Wi-Fi",
+                                    title = "无线 ADB",
+                                    description = "允许通过 Wi-Fi 连接 ADB",
                                     extraContent = {
                                         if (isWirelessAdbEnabled) {
                                             Text(
@@ -1331,13 +1331,13 @@ fun TweaksScreen(
                                             horizontalAlignment = Alignment.CenterHorizontally,
                                             modifier = Modifier.fillMaxWidth()
                                         ) {
-                                            Text("Enable on Boot", style = MaterialTheme.typography.bodyMedium)
+                                            Text("开机启用", style = MaterialTheme.typography.bodyMedium)
                                             Switch(
                                                 checked = wirelessAdbOnBoot,
                                                 onCheckedChange = { checked ->
                                                     wirelessAdbOnBoot = checked
                                                     sharedPrefs.edit().putBoolean("wireless_adb_on_boot", checked).apply()
-                                                    showSnack(if (checked) "Wireless ADB on Boot Enabled" else "Wireless ADB on Boot Disabled")
+                                                    showSnack(if (checked) "已启用开机无线 ADB" else "已禁用开机无线 ADB")
                                                 },
                                                 enabled = isRooted
                                             )
@@ -1347,7 +1347,7 @@ fun TweaksScreen(
                                             horizontalAlignment = Alignment.CenterHorizontally,
                                             modifier = Modifier.fillMaxWidth()
                                         ) {
-                                            Text("ADB Status", style = MaterialTheme.typography.bodyMedium)
+                                            Text("ADB 状态", style = MaterialTheme.typography.bodyMedium)
                                             Switch(
                                                 checked = isWirelessAdbEnabled,
                                                 onCheckedChange = { isEnabled ->
@@ -1358,7 +1358,7 @@ fun TweaksScreen(
                                                         RootUtils.runAsRoot("setprop service.adb.tcp.port $port")
                                                         RootUtils.runAsRoot("stop adbd && start adbd")
                                                         withContext(Dispatchers.Main) {
-                                                            showSnack(if (isEnabled) "Wireless ADB Enabled" else "Wireless ADB Disabled")
+                                                            showSnack(if (isEnabled) "无线 ADB 已启用" else "无线 ADB 已禁用")
                                                         }
                                                     }
                                                 },
@@ -1370,8 +1370,8 @@ fun TweaksScreen(
                             }
                             item {
                                 TweakCard(
-                                    title = "Frida Server",
-                                    description = "Dynamic instrumentation toolkit"
+                                    title = "Frida 服务器",
+                                    description = "动态插桩工具包"
                                 ) {
                                     Column(
                                         horizontalAlignment = Alignment.End,
@@ -1381,18 +1381,18 @@ fun TweaksScreen(
                                         if (isFridaChecking && fridaServerVersion == null) {
                                             CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
                                         } else {
-                                            val currentVer = fridaServerVersion ?: "Not Installed"
+                                            val currentVer = fridaServerVersion ?: "未安装"
                                             val isInstalled = fridaServerVersion != null
                                             val updateAvailable = isInstalled && remoteFridaVersion != null && currentVer != remoteFridaVersion
                             
                                             Text(
-                                                text = if (isInstalled) "Ver: $currentVer" else currentVer,
+                                                text = if (isInstalled) "版本：$currentVer" else currentVer,
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = if (isInstalled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                                             )
                                             if (updateAvailable) {
                                                 Text(
-                                                    text = "Update Available: $remoteFridaVersion",
+                                                    text = "有可用更新：$remoteFridaVersion",
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = MaterialTheme.colorScheme.tertiary
                                                 )
@@ -1410,12 +1410,12 @@ fun TweaksScreen(
                                                                 activity.startTweakServiceAction(TweakService.ACTION_STOP_FRIDA)
                                                                 isFridaServerRunning = false
                                                                 sharedPrefs.edit().putBoolean("frida_is_running", false).apply()
-                                                                showSnack("Frida Server stopped")
+                                                                showSnack("Frida 服务器已停止")
                                                             } else {
                                                                 activity.startTweakServiceAction(TweakService.ACTION_START_FRIDA)
                                                                 isFridaServerRunning = true
                                                                 sharedPrefs.edit().putBoolean("frida_is_running", true).apply()
-                                                                showSnack("Frida Server started")
+                                                                showSnack("Frida 服务器已启动")
                                                             }
                                                         },
                                                         enabled = isRooted && !isDownloading,
@@ -1423,7 +1423,7 @@ fun TweaksScreen(
                                                             containerColor = if (isFridaServerRunning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
                                                         )
                                                     ) {
-                                                        Text(if (isFridaServerRunning) "Stop" else "Start")
+                                                        Text(if (isFridaServerRunning) "停止" else "启动")
                                                     }
                                                 }
 
@@ -1449,9 +1449,9 @@ fun TweaksScreen(
                                                                 sharedPrefs.edit().putString("frida_server_version", newVer).apply()
                                                                 remoteFridaVersion = activity.getRemoteFridaVersion()
                             
-                                                                showSnack("Frida Server downloaded successfully")
+                                                                showSnack("Frida 服务器下载成功")
                                                             } else {
-                                                                showSnack("Download failed")
+                                                                showSnack("下载失败")
                                                             }
                                                             isDownloading = false
                                                         }
@@ -1461,7 +1461,7 @@ fun TweaksScreen(
                                                     if (isDownloading) {
                                                         CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
                                                     } else {
-                                                        Text(if (updateAvailable) "Update" else if (isInstalled) "Reinstall" else "Download")
+                                                        Text(if (updateAvailable) "更新" else if (isInstalled) "重装" else "下载")
                                                     }
                                                 }
                                             }
@@ -1471,8 +1471,8 @@ fun TweaksScreen(
                             }
                             item {
                                 TweakCard(
-                                    title = "Fix Magisk Zygisk",
-                                    description = "Clears kernel memory by causing a kernel panic. Please hold power button to reboot."
+                                    title = "修复 Magisk Zygisk",
+                                    description = "通过触发内核 panic 清理内核内存。请长按电源键重启设备。"
                                 ) {
                                     Button(
                                         onClick = {
@@ -1498,12 +1498,12 @@ fun TweaksScreen(
                                         enabled = isRooted,
                                         modifier = Modifier.width(140.dp)
                                     ) {
-                                        Text("Apply")
+                                        Text("应用")
                                     }
                                 }
                             }
                             item {
-                                TweakCard("Intercept App Launching", "Stops Horizon Feed and Social Connections from being started") {
+                                TweakCard("拦截应用启动", "阻止 Horizon Feed 与社交连接被启动") {
                                     Switch(
                                         checked = isInterceptorEnabled,
                                         onCheckedChange = { isEnabled ->
@@ -1516,7 +1516,7 @@ fun TweaksScreen(
                                                     activity.startTweakServiceAction(TweakService.ACTION_STOP_INTERCEPTOR)
                                                 }
                                                 withContext(Dispatchers.Main) {
-                                                    showSnack(if (isEnabled) "App Interceptor Enabled" else "App Interceptor Disabled")
+                                                    showSnack(if (isEnabled) "应用拦截已启用" else "应用拦截已禁用")
                                                 }
                                             }
                                         },
@@ -1525,7 +1525,7 @@ fun TweaksScreen(
                                 }
                             }
                             item {
-                                TweakCard("USB Interceptor", "Automatically enables MTP when USB is connected") {
+                                TweakCard("USB 拦截器", "连接 USB 时自动启用 MTP") {
                                     Switch(
                                         checked = isUsbInterceptorEnabled,
                                         onCheckedChange = { isEnabled ->
@@ -1544,7 +1544,7 @@ fun TweaksScreen(
                                                 }
                                                 
                                                 withContext(Dispatchers.Main) {
-                                                    showSnack(if (isEnabled) "USB Interceptor Enabled" else "USB Interceptor Disabled")
+                                                    showSnack(if (isEnabled) "USB 拦截器已启用" else "USB 拦截器已禁用")
                                                 }
                                             }
                                         },
@@ -1554,8 +1554,8 @@ fun TweaksScreen(
                             }
                             item {
                                 TweakCard(
-                                    title = "Disable Meta Telemetry",
-                                    description = "Mounts over telemetry binaries and pauses/stops the processes indefinitely"
+                                    title = "禁用 Meta 遥测",
+                                    description = "挂载覆盖遥测二进制文件，并永久暂停/停止相关进程"
                                 ) {
                                     Switch(
                                         checked = isTelemetryDisabled,
@@ -1569,12 +1569,12 @@ fun TweaksScreen(
                                                         activity.copyTelemetryAssets(context)
                                                         RootUtils.runAsRoot(TweakCommands.ENABLE_TELEMETRY_DISABLE, useMountMaster = true)
                                                         withContext(Dispatchers.Main) {
-                                                            showSnack("Telemetry Disabled")
+                                                            showSnack("遥测已禁用")
                                                         }
                                                     } else {
                                                         RootUtils.runAsRoot(TweakCommands.DISABLE_TELEMETRY_DISABLE, useMountMaster = true)
                                                         withContext(Dispatchers.Main) {
-                                                            showSnack("Telemetry Enabled")
+                                                            showSnack("遥测已启用")
                                                         }
                                                     }
                                                 }
@@ -1586,8 +1586,8 @@ fun TweaksScreen(
                             }
                                 item {
                                     TweakCard(
-                                        title = "No Controller Requirement",
-                                        description = "Disables need for controllers when launching VR Games"
+                                        title = "免手柄启动",
+                                        description = "启动 VR 游戏时无需手柄"
                                     ) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                             Switch(
@@ -1604,7 +1604,7 @@ fun TweaksScreen(
                                                         
                                                         isNoControllerEnabled = isEnabled
                                                         sharedPrefs.edit().putBoolean("no_controller_enabled", isEnabled).apply()
-                                                        showSnack(if (isEnabled) "Controller requirement disabled" else "Controller requirement enabled")
+                                                        showSnack(if (isEnabled) "手柄要求已禁用" else "手柄要求已启用")
                                                     }
                                                 },
                                                 enabled = isRooted
@@ -1613,13 +1613,13 @@ fun TweaksScreen(
                                     }
                                 }
                             item {
-                                TweakCard("System Hang Fix", "Turns Wi-Fi off and on during boot to prevent the system from hanging in certain conditions") {
+                                TweakCard("系统卡死修复", "开机时重启 Wi-Fi，防止系统在特定情况下卡死") {
                                     Switch(
                                         checked = cycleWifiOnBoot,
                                         onCheckedChange = { isEnabled ->
                                             cycleWifiOnBoot = isEnabled
                                             sharedPrefs.edit().putBoolean("cycle_wifi_on_boot", isEnabled).apply()
-                                            showSnack(if (isEnabled) "Wi-Fi Cycle on Boot Enabled" else "Wi-Fi Cycle on Boot Disabled")
+                                            showSnack(if (isEnabled) "已启用开机重启 Wi-Fi" else "已禁用开机重启 Wi-Fi")
                                         },
                                         enabled = isRooted
                                     )
@@ -1627,8 +1627,8 @@ fun TweaksScreen(
                             }
                             item {
                                 TweakCard(
-                                    title = "Disable Proximity Sensor",
-                                    description = "Prevents the headset from waking or sleeping automatically"
+                                    title = "禁用距离传感器",
+                                    description = "阻止头显自动唤醒或休眠"
                                 ) {
                                     Column(modifier = Modifier.width(IntrinsicSize.Max)) {
                                         Column(
@@ -1650,8 +1650,8 @@ fun TweaksScreen(
 
                                                         withContext(Dispatchers.Main) {
                                                             showSnack(
-                                                                if (isEnabled) "Proximity Sensor Disabled"
-                                                                else "Proximity Sensor Restored"
+                                                                if (isEnabled) "距离传感器已禁用"
+                                                                else "距离传感器已恢复"
                                                             )
                                                         }
                                                     }
@@ -1664,8 +1664,8 @@ fun TweaksScreen(
                             }
                             item {
                                 TweakCard(
-                                    title = "OS Update Monitor",
-                                    description = "Monitors and automatically cancels or resets system updates\nStatus: $otaLiveStatus"
+                                    title = "系统更新监控",
+                                    description = "监控并自动取消或重置系统更新\n状态：$otaLiveStatus"
                                 ) {
                                     Switch(
                                         checked = isOtaBlockerEnabled,
@@ -1686,7 +1686,7 @@ fun TweaksScreen(
                                                 }
                                                 
                                                 withContext(Dispatchers.Main) {
-                                                    showSnack(if (isEnabled) "Active OTA Blocker Enabled" else "Active OTA Blocker Disabled")
+                                                    showSnack(if (isEnabled) "OTA 拦截已启用" else "OTA 拦截已禁用")
                                                 }
                                             }
                                         },
@@ -1696,8 +1696,8 @@ fun TweaksScreen(
                             }
                             item {
                                 TweakCard(
-                                    title = "Play Newer Games",
-                                    description = "Helps newer VR games start on older headset firmware and reapplies on boot"
+                                    title = "运行较新游戏",
+                                    description = "帮助较新的 VR 游戏在旧固件上启动，并在开机时重新应用"
                                 ) {
                                     Switch(
                                         checked = isOvrLoaderOverrideEnabled || ovrLoaderOverrideOnBoot,
@@ -1717,7 +1717,7 @@ fun TweaksScreen(
                                                 }
 
                                                 withContext(Dispatchers.Main) {
-                                                    showSnack(if (isEnabled) "OVR loader override enabled" else "OVR loader override disabled")
+                                                    showSnack(if (isEnabled) "OVR 加载器覆盖已启用" else "OVR 加载器覆盖已禁用")
                                                 }
                                             }
                                         },
@@ -1726,12 +1726,12 @@ fun TweaksScreen(
                                 }
                             }
                             item {
-                                TweakCard("Spoof Build Type", "Spoofs build type. Userdebug can enable features such as Dogfood or ShellDebug. This will restart your device") {
+                                TweakCard("伪装构建类型", "伪装构建类型。userdebug 可启用 Dogfood、ShellDebug 等功能。此操作会重启设备") {
                                     val runSpoof: (String) -> Unit = { type ->
                                         coroutineScope.launch(Dispatchers.IO) {
                                             RootUtils.runAsRoot("magisk resetprop ro.build.type $type")
                                             withContext(Dispatchers.Main) {
-                                                showSnack("Build type spoofed to '$type'. Restarting Zygote...")
+                                                showSnack("构建类型已伪装为 '$type'，正在重启 Zygote…")
                                             RootUtils.runAsRoot("setprop ctl.restart zygote")
                                             }
                                         }
@@ -1763,9 +1763,9 @@ fun TweaksScreen(
 
                         2 -> {
                             item {
-                                TweakCard("UI Switching", "Switches between Navigator and Dock without rebooting") {
+                                TweakCard("界面切换", "无需重启即可在导航栏与 Dock 之间切换") {
                                     Column(horizontalAlignment = Alignment.End) {
-                                        Text(if (uiSwitchState == 1) "Navigator UI" else "Dock UI", style = MaterialTheme.typography.bodyMedium)
+                                        Text(if (uiSwitchState == 1) "导航界面" else "Dock 界面", style = MaterialTheme.typography.bodyMedium)
                                         Switch(
                                             checked = uiSwitchState == 1,
                                             onCheckedChange = { isNavigator ->
@@ -1775,7 +1775,7 @@ fun TweaksScreen(
                                                 coroutineScope.launch(Dispatchers.IO) {
                                                     setNavigatorState(isNavigator)
                                                     withContext(Dispatchers.Main) {
-                                                        showSnack(if (isNavigator) "Navigator UI enabled" else "Dock UI enabled")
+                                                        showSnack(if (isNavigator) "导航界面已启用" else "Dock 界面已启用")
                                                     }
                                                 }
                                             },
@@ -1785,9 +1785,9 @@ fun TweaksScreen(
                                 }
                             }
                             item {
-                                TweakCard("Void Transition", "Switches between Immersive transition and Void Transition") {
+                                TweakCard("虚空过渡", "在沉浸式过渡与虚空过渡之间切换") {
                                     Column(horizontalAlignment = Alignment.End) {
-                                        Text(if (isVoidTransitionEnabled) "Void Transition" else "Immersive Transition", style = MaterialTheme.typography.bodyMedium)
+                                        Text(if (isVoidTransitionEnabled) "虚空过渡" else "沉浸式过渡", style = MaterialTheme.typography.bodyMedium)
                                         Switch(
                                             checked = isVoidTransitionEnabled,
                                             onCheckedChange = { isEnabled ->
@@ -1804,7 +1804,7 @@ fun TweaksScreen(
                                 }
                             }
                             item {
-                                TweakCard("Teleport Anywhere", "Teleport anywhere in the home environment") {
+                                TweakCard("随处传送", "可在主环境中任意传送") {
                                     Switch(
                                         checked = isTeleportLimitDisabled,
                                         onCheckedChange = { isEnabled ->
@@ -1814,7 +1814,7 @@ fun TweaksScreen(
                                                 val command = if (isEnabled) TweakCommands.DISABLE_TELEPORT_LIMIT else TweakCommands.ENABLE_TELEPORT_LIMIT
                                                 RootUtils.runAsRoot(command)
                                                 withContext(Dispatchers.Main) {
-                                                    showSnack(if (isEnabled) "Teleport Anywhere Enabled" else "Teleport Anywhere Disabled")
+                                                    showSnack(if (isEnabled) "随处传送已启用" else "随处传送已禁用")
                                                 }
                                             }
                                         },
@@ -1823,7 +1823,7 @@ fun TweaksScreen(
                                 }
                             }
                             item {
-                                TweakCard("Navigator Fog", "Enables the fog effect in the navigator background") {
+                                TweakCard("导航雾效", "启用导航栏背景的雾效") {
                                     Switch(
                                         checked = isNavigatorFogEnabled,
                                         onCheckedChange = { isEnabled ->
@@ -1839,7 +1839,7 @@ fun TweaksScreen(
                                 }
                             }
                             item {
-                                TweakCard("Fixed Panel Scaling", "Makes panels change size with distance") {
+                                TweakCard("固定面板缩放", "让面板随距离改变大小") {
                                     Switch(
                                         checked = isPanelScalingEnabled,
                                         onCheckedChange = { isEnabled ->
@@ -1855,7 +1855,7 @@ fun TweaksScreen(
                                 }
                             }
                             item {
-                                TweakCard("Infinite Floating Panels", "Enables infinite floating panels") {
+                                TweakCard("无限悬浮面板", "启用无限悬浮面板") {
                                     Switch(
                                         checked = isInfinitePanelsEnabled,
                                         onCheckedChange = { isEnabled ->
@@ -1882,7 +1882,7 @@ fun TweaksScreen(
                                             modifier = Modifier.padding(16.dp),
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
-                                            Text(text = "CPU Monitor", style = MaterialTheme.typography.titleMedium)
+                                            Text(text = "CPU 监控", style = MaterialTheme.typography.titleMedium)
                                             Spacer(modifier = Modifier.height(12.dp))
                                             
                                             // Declare temp variables here so they are in scope for the Text below
@@ -1916,13 +1916,13 @@ fun TweaksScreen(
                                                 horizontalArrangement = Arrangement.SpaceAround
                                             ) {
                                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                                    Text("Big Cores", fontWeight = FontWeight.Bold)
-                                                    Text("${cpuMonitorInfo.bigCoreUsagePercent}% Usage")
+                                                    Text("大核", fontWeight = FontWeight.Bold)
+                                                    Text("${cpuMonitorInfo.bigCoreUsagePercent}% 占用")
                                                     Text("${cpuMonitorInfo.bigCoreMaxFreqMhz} - ${cpuMonitorInfo.bigCoreMinFreqMhz} MHz")
                                                 }
                                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                                    Text("LITTLE Cores", fontWeight = FontWeight.Bold)
-                                                    Text("${cpuMonitorInfo.littleCoreUsagePercent}% Usage")
+                                                    Text("小核", fontWeight = FontWeight.Bold)
+                                                    Text("${cpuMonitorInfo.littleCoreUsagePercent}% 占用")
                                                     Text("${cpuMonitorInfo.littleCoreMaxFreqMhz} - ${cpuMonitorInfo.littleCoreMinFreqMhz} MHz")
                                                 }
                                             }
@@ -1931,16 +1931,16 @@ fun TweaksScreen(
                                 }
                             }
                             item {
-                                TweakCard("Set Min Frequency", "Sets minimum CPU frequency to 691MHz (Instead of max)") {
+                                TweakCard("设置最低频率", "将 CPU 最低频率设为 691MHz（而非最高频率）") {
                                     Column(horizontalAlignment = Alignment.End) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("Run on Boot", style = MaterialTheme.typography.bodyMedium)
+                                            Text("开机自动运行", style = MaterialTheme.typography.bodyMedium)
                                             Switch(
                                                 checked = minFreqOnBoot,
                                                 onCheckedChange = { checked ->
                                                     minFreqOnBoot = checked
                                                     sharedPrefs.edit().putBoolean("min_freq_on_boot", checked).apply()
-                                                    showSnack(if (checked) "CPU Min Freq on Boot Enabled" else "CPU Min Freq on Boot Disabled")
+                                                    showSnack(if (checked) "已启用开机 CPU 最低频率" else "已禁用开机 CPU 最低频率")
                                                 },
                                                 enabled = isRooted
                                             )
@@ -1955,12 +1955,12 @@ fun TweaksScreen(
                                                         if (isMinFreqExecuting) {
                                                             activity.startTweakServiceAction(TweakService.ACTION_START_MIN_FREQ)
                                                             withContext(Dispatchers.Main) {
-                                                                showSnack("CPU Min Freq lock started")
+                                                                showSnack("CPU 最低频率锁定已启动")
                                                             }
                                                         } else {
                                                             activity.startTweakServiceAction(TweakService.ACTION_STOP_MIN_FREQ)
                                                             withContext(Dispatchers.Main) {
-                                                                showSnack("CPU Min Freq lock stopped")
+                                                                showSnack("CPU 最低频率锁定已停止")
                                                             }
                                                         }
                                                         sharedPrefs.edit().putBoolean("min_freq_is_running", isMinFreqExecuting).apply()
@@ -1972,13 +1972,13 @@ fun TweaksScreen(
                                             enabled = isRooted,
                                             modifier = Modifier.widthIn(min = 80.dp)
                                         ) {
-                                            Text(if (isMinFreqExecuting) "Stop" else "Start")
+                                            Text(if (isMinFreqExecuting) "停止" else "启动")
                                         }
                                     }
                                 }
                             }
                             item {
-                                TweakCard("CPU Governor", "Toggle between the schedutil and performance governors\nSystem switches governor when needed") {
+                                TweakCard("CPU 调速器", "在 schedutil 与 performance 调速器之间切换\n系统会在需要时切换调速器") {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -2010,13 +2010,13 @@ fun TweaksScreen(
                                                     CpuUtils.setGovernor(targetGov)
                                                     isPerfMode = CpuUtils.isPerformanceMode()
                                                     showSnack(
-                                                        if (checked) "CPU set to performance mode" else "CPU set to schedutil mode"
+                                                        if (checked) "CPU 已切换到性能模式" else "CPU 已切换到 schedutil 模式"
                                                     )
                                                 }
                                             },
                                             enabled = isRooted
                                         )
-                                                                    Text(if (isPerfMode) "Performance" else "Schedutil", style = MaterialTheme.typography.bodyMedium)
+                                                                    Text(if (isPerfMode) "性能模式" else "schedutil 模式", style = MaterialTheme.typography.bodyMedium)
                                     }
                                 }
                             }
@@ -2036,7 +2036,7 @@ fun TweaksScreen(
                                                 .fillMaxWidth(),
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
-                                            Text(text = "GPU Monitor", style = MaterialTheme.typography.titleMedium)
+                                            Text(text = "GPU 监控", style = MaterialTheme.typography.titleMedium)
                                             Spacer(modifier = Modifier.height(12.dp))
                         
                                             val tempC = gpuMonitorInfo.tempCelsius
@@ -2075,7 +2075,7 @@ fun TweaksScreen(
                                                 horizontalAlignment = Alignment.CenterHorizontally
                                             ) {
                                                 Text(
-                                                    text = "${gpuMonitorInfo.usagePercent}% Usage",
+                                                    text = "${gpuMonitorInfo.usagePercent}% 占用",
                                                     style = MaterialTheme.typography.bodyLarge
                                                 )
                                                 Text(
@@ -2089,16 +2089,16 @@ fun TweaksScreen(
                                 }
                             }
                             item {
-                                TweakCard("Set Min Frequency", "Sets minimum GPU frequency to 285MHz") {
+                                TweakCard("设置最低频率", "将 GPU 最低频率设为 285MHz") {
                                     Column(horizontalAlignment = Alignment.End) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("Run on Boot", style = MaterialTheme.typography.bodyMedium)
+                                            Text("开机自动运行", style = MaterialTheme.typography.bodyMedium)
                                             Switch(
                                                 checked = gpuMinFreqOnBoot,
                                                 onCheckedChange = { checked ->
                                                     gpuMinFreqOnBoot = checked
                                                     sharedPrefs.edit().putBoolean("gpu_min_freq_on_boot", checked).apply()
-                                                    showSnack(if (checked) "GPU Min Freq on Boot Enabled" else "GPU Min Freq on Boot Disabled")
+                                                    showSnack(if (checked) "已启用开机 GPU 最低频率" else "已禁用开机 GPU 最低频率")
                                                 },
                                                 enabled = isRooted
                                             )
@@ -2113,12 +2113,12 @@ fun TweaksScreen(
                                                         if (shouldStart) {
                                                             activity.startTweakServiceAction(TweakService.ACTION_START_GPU_MIN_FREQ)
                                                             withContext(Dispatchers.Main) {
-                                                                showSnack("GPU Min Freq lock started")
+                                                                showSnack("GPU 最低频率锁定已启动")
                                                             }
                                                         } else {
                                                             activity.startTweakServiceAction(TweakService.ACTION_STOP_GPU_MIN_FREQ)
                                                             withContext(Dispatchers.Main) {
-                                                                showSnack("GPU Min Freq lock stopped")
+                                                                showSnack("GPU 最低频率锁定已停止")
                                                             }
                                                         }
                                                         sharedPrefs.edit().putBoolean("gpu_min_freq_is_running", isGpuMinFreqRunning).apply()
@@ -2130,13 +2130,13 @@ fun TweaksScreen(
                                             enabled = isRooted,
                                             modifier = Modifier.widthIn(min = 80.dp)
                                         ) {
-                                            Text(if (isGpuMinFreqRunning) "Stop" else "Start")
+                                            Text(if (isGpuMinFreqRunning) "停止" else "启动")
                                         }
                                     }
                                 }
                             }
                             item {
-                                TweakCard("Set Max Frequency", "Sets maximum GPU frequency from selection\nWARNING: Setting higher than 492MHz could cause instability") {
+                                TweakCard("设置最高频率", "按所选值设置 GPU 最高频率\n警告：设置高于 492MHz 可能导致不稳定") {
                                     Column(horizontalAlignment = Alignment.End) {
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
@@ -2176,9 +2176,9 @@ fun TweaksScreen(
                                                                 // If script is running, restart it to apply new freq
                                                                 if (isGpuMaxFreqRunning) {
                                                                     activity.startTweakServiceAction(TweakService.ACTION_START_GPU_MAX_FREQ)
-                                                                    showSnack("GPU Max Freq lock updated to $freqMhz MHz")
+                                                                    showSnack("GPU 最高频率锁定已更新为 $freqMhz MHz")
                                                                 } else {
-                                                                     showSnack("GPU Max Freq selection saved")
+                                                                     showSnack("GPU 最高频率选择已保存")
                                                                 }
                                                             }
                                                         )
@@ -2186,13 +2186,13 @@ fun TweaksScreen(
                                                 }
                                             }
                                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                                Text("Run on Boot", style = MaterialTheme.typography.bodyMedium)
+                                                Text("开机自动运行", style = MaterialTheme.typography.bodyMedium)
                                                 Switch(
                                                     checked = gpuMaxFreqOnBoot,
                                                     onCheckedChange = { checked ->
                                                         gpuMaxFreqOnBoot = checked
                                                         sharedPrefs.edit().putBoolean("gpu_max_freq_on_boot", checked).apply()
-                                                        showSnack(if (checked) "GPU Max Freq on Boot Enabled" else "GPU Max Freq on Boot Disabled")
+                                                        showSnack(if (checked) "已启用开机 GPU 最高频率" else "已禁用开机 GPU 最高频率")
                                                     },
                                                     enabled = isRooted
                                                 )
@@ -2211,12 +2211,12 @@ fun TweaksScreen(
                                                             sharedPrefs.edit().putString("gpu_max_freq_selection", selectedGpuMaxFreq).apply()
                                                             activity.startTweakServiceAction(TweakService.ACTION_START_GPU_MAX_FREQ)
                                                             withContext(Dispatchers.Main) {
-                                                                showSnack("GPU Max Freq lock started at $selectedGpuMaxFreq MHz")
+                                                                showSnack("GPU 最高频率锁定已启动，频率 $selectedGpuMaxFreq MHz")
                                                             }
                                                         } else {
                                                             activity.startTweakServiceAction(TweakService.ACTION_STOP_GPU_MAX_FREQ)
                                                             withContext(Dispatchers.Main) {
-                                                                showSnack("GPU Max Freq lock stopped")
+                                                                showSnack("GPU 最高频率锁定已停止")
                                                             }
                                                         }
                                                         sharedPrefs.edit().putBoolean("gpu_max_freq_is_running", isGpuMaxFreqRunning).apply()
@@ -2229,7 +2229,7 @@ fun TweaksScreen(
                                             enabled = isRooted,
                                             modifier = Modifier.widthIn(min = 80.dp)
                                         ) {
-                                            Text(if (isGpuMaxFreqRunning) "Stop" else "Start")
+                                            Text(if (isGpuMaxFreqRunning) "停止" else "启动")
                                         }
                                     }
                                 }
@@ -2266,7 +2266,7 @@ fun TweakSection(
             Spacer(modifier = Modifier.weight(1f))
             Icon(
                 imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                contentDescription = if (isExpanded) "Collapse" else "Expand"
+                contentDescription = if (isExpanded) "收起" else "展开"
             )
         }
         AnimatedVisibility(visible = isExpanded) {

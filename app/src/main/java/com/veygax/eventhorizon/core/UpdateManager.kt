@@ -148,7 +148,7 @@ object UpdateManager {
 			val apkFile = File(context.cacheDir, "update.apk")
 	
 			try {
-				onStatusUpdate("Starting download…")
+				onStatusUpdate("开始下载…")
 				onProgress(0f)
 	
 				connection = URL(url).openConnection() as HttpURLConnection
@@ -174,7 +174,7 @@ object UpdateManager {
 					}
 				}
 	
-				onStatusUpdate("Download complete. Installing…")
+				onStatusUpdate("下载完成，正在安装…")
 				onProgress(1f)
 	
 				if (RootUtils.isRootAvailable()) {
@@ -182,7 +182,7 @@ object UpdateManager {
 					val result = RootUtils.runAsRoot("pm install -r \"${apkFile.absolutePath}\"")
 					apkFile.delete()
 					if (result.trim() != "Success") {
-						onStatusUpdate("Installation failed (root). See logs for details.")
+						onStatusUpdate("安装失败（Root），详情见日志")
 						Log.e("UpdateManager", "Install failed: $result")
 					}
 					} else {
@@ -211,11 +211,11 @@ object UpdateManager {
 					    }
 
 					    context.startActivity(installIntent)
-					    onStatusUpdate("Prompting system installer…")
+					    onStatusUpdate("正在唤起系统安装器…")
 					}
 	
 			} catch (e: Exception) {
-				onStatusUpdate("An error occurred: ${e.message}")
+				onStatusUpdate("发生错误：${e.message}")
 				Log.e("UpdateManager", "Download/Install error", e)
 			} finally {
 				connection?.disconnect()

@@ -1,0 +1,8 @@
+{
+  "file": "app/src/main/java/com/veygax/eventhorizon/ui/activities/TerminalActivity.kt",
+  "replacements": [
+    { "en": "Root Terminal", "zh": "Root 终端" },
+    { "en": "Back", "zh": "返回" },
+    { "en": "Enter command...", "zh": "输入命令…" }
+  ]
+}

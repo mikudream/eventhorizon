@@ -219,7 +219,7 @@ class MainActivity : ComponentActivity(), EventHorizonActions {
 
             } catch (e: Exception) {
                 launch(Dispatchers.Main) {
-                    onOutput("Error: ${e.message}")
+                    onOutput("错误：${e.message}")
                 }
             } finally {
                 launch(Dispatchers.Main) {
@@ -318,7 +318,7 @@ fun EventHorizonApp(
                 updateInfo = release
                 showUpdateDialog = true
             } else if (isManual) {
-                Toast.makeText(context, "You are on the latest version", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "已是最新版本", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -378,7 +378,7 @@ fun EventHorizonApp(
             ) {
                 Icon(
                     imageVector = Icons.Default.Sync,
-                    contentDescription = "Updater",
+                    contentDescription = "更新",
                     modifier = Modifier
                         .size(28.dp)
                         .rotate(rotationAngle.value),
@@ -390,7 +390,7 @@ fun EventHorizonApp(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "root for the meta surveillance device by veygax, lumince, zhuowei and freexr",
+            text = "by veygax、lumince、zhuowei 与 freexr — 为 meta 监控设备准备的 root 工具",
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Left,
@@ -400,14 +400,14 @@ fun EventHorizonApp(
         Spacer(modifier = Modifier.height(24.dp))
 
         ListItem(
-            headlineContent = { Text("Root Status") },
+            headlineContent = { Text("Root 状态") },
             supportingContent = {
-                Text(if (isRooted) "Root Access Granted" else "Root not Granted")
+                Text(if (isRooted) "已获得 Root 权限" else "未获得 Root 权限")
             },
             leadingContent = {
                 Icon(
                     imageVector = if (isRooted) Icons.Default.CheckCircle else Icons.Default.Warning,
-                    contentDescription = "Root Status Icon",
+                    contentDescription = "Root 状态图标",
                     tint = if (isRooted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                 )
             }
@@ -415,14 +415,14 @@ fun EventHorizonApp(
 
         if (isUnlockedBootloader) {
             ListItem(
-                headlineContent = { Text("Start on Boot") },
+                headlineContent = { Text("开机自启") },
                 supportingContent = {
-                    Text(if (startOnBoot) "App will launch on startup" else "App will not launch on startup")
+                    Text(if (startOnBoot) "开机时将启动应用" else "开机时不会启动应用")
                 },
                 leadingContent = {
                     Icon(
                         imageVector = Icons.Filled.Power,
-                        contentDescription = "Power"
+                        contentDescription = "电源"
                     )
                 },
                 trailingContent = {
@@ -437,14 +437,14 @@ fun EventHorizonApp(
             )
         } else {
             ListItem(
-                headlineContent = { Text("Root on Boot") },
+                headlineContent = { Text("开机自动 Root") },
                 supportingContent = {
-                    Text(if (rootOnBoot) "Root on Startup" else "Won't Root on Startup")
+                    Text(if (rootOnBoot) "开机时将自动 Root" else "开机时不会自动 Root")
                 },
                 leadingContent = {
                     Icon(
                         imageVector = Icons.Filled.Power,
-                        contentDescription = "Power"
+                        contentDescription = "电源"
                     )
                 },
                 trailingContent = {
@@ -468,17 +468,17 @@ fun EventHorizonApp(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "⚠️ Exploit is patched on this device",
+                            text = "⚠️ 本设备的漏洞利用已被修补",
                             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                         Text(
-                            text = "The exploit will NOT work on this firmware version",
+                            text = "该固件版本上漏洞利用不会生效",
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                         Text(
-                            text = "Current Firmware: ${actions.getVersionIncremental()}",
+                            text = "当前固件：${actions.getVersionIncremental()}",
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
@@ -494,17 +494,17 @@ fun EventHorizonApp(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "⚠️ Exploit doesn't support this device",
+                            text = "⚠️ 漏洞利用不支持该设备",
                             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                         Text(
-                            text = "The exploit will NOT work on this headset",
+                            text = "该头显上漏洞利用不会生效",
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                         Text(
-                            text = "Headset: ${actions.getDeviceName()}",
+                            text = "头显：${actions.getDeviceName()}",
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
@@ -527,7 +527,7 @@ fun EventHorizonApp(
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !isProcessRunning && !isRooted && !actions.isPatched() && actions.isSupportedDevice()
             ) {
-                Text(if (isProcessRunning) "Rooting..." else "Root Now")
+                Text(if (isProcessRunning) "正在 Root…" else "立即 Root")
             }
         }
 
@@ -550,7 +550,7 @@ fun EventHorizonApp(
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("AIO Tweaks")
+                        Text("全部调整")
                     }
                     Button(
                         onClick = {
@@ -559,7 +559,7 @@ fun EventHorizonApp(
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Apps")
+                        Text("应用")
                     }
                 }
                 Row(
@@ -573,7 +573,7 @@ fun EventHorizonApp(
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Controllers")
+                        Text("手柄")
                     }
                     Button(
                         onClick = {
@@ -582,7 +582,7 @@ fun EventHorizonApp(
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Terminal")
+                        Text("终端")
                     }
                 }
             }
@@ -595,14 +595,14 @@ fun EventHorizonApp(
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("AIO Tweaks")
+                Text("全部调整")
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Log Output:",
+            text = "日志输出：",
             style = MaterialTheme.typography.titleMedium
         )
 
@@ -615,7 +615,7 @@ fun EventHorizonApp(
         ) {
             SelectionContainer {
                 Text(
-                    text = if (consoleText.isEmpty()) "no output yet..." else consoleText,
+                    text = if (consoleText.isEmpty()) "暂无输出…" else consoleText,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(12.dp)
@@ -660,7 +660,7 @@ fun EventHorizonApp(
 
     if (showUpdateOptionsDialog) {
         val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-        val currentVersion = packageInfo.versionName ?: "Unknown"
+        val currentVersion = packageInfo.versionName ?: "未知"
 
         UpdateOptionsDialog(
             autoCheckUpdates = autoCheckUpdates,
@@ -686,8 +686,8 @@ fun EventHorizonApp(
     if (showAdbRootDialog) {
         AlertDialog(
             onDismissRequest = { showAdbRootDialog = false },
-            title = { Text("ADB Root Detected!") },
-            text = { Text("Patch boot.img with Magisk?") },
+            title = { Text("检测到 ADB Root！") },
+            text = { Text("要用 Magisk 修补 boot.img 吗？") },
             confirmButton = {
                 Button(
                     onClick = {
@@ -698,7 +698,7 @@ fun EventHorizonApp(
                         context.startActivity(intent)
                     }
                 ) {
-                    Text("Set Up")
+                    Text("开始设置")
                 }
             },
             dismissButton = {
@@ -709,7 +709,7 @@ fun EventHorizonApp(
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 ) {
-                    Text("Later")
+                    Text("稍后")
                 }
             }
         )
@@ -727,17 +727,17 @@ fun UpdateDialog(
 ) {
     AlertDialog(
         onDismissRequest = { if (!isDownloading) onDismiss() },
-        title = { Text("Update Available: ${releaseInfo.version}") },
+        title = { Text("有可用更新：${releaseInfo.version}") },
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 if (!isDownloading) {
                     Text(
-                        "A new version of eventhorizon is available. Would you like to update?",
+                        "eventhorizon 有新版本可用，是否更新？",
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        "Changelog:",
+                        "更新日志：",
                         style = MaterialTheme.typography.titleSmall
                     )
                     Text(
@@ -766,7 +766,7 @@ fun UpdateDialog(
                 onClick = onConfirm,
                 enabled = !isDownloading
             ) {
-                Text("Install")
+                Text("安装")
             }
         },
         dismissButton = {
@@ -779,9 +779,10 @@ fun UpdateDialog(
                 )
             ) {
                 Text(
-                    if (statusText.contains("failed", ignoreCase = true) ||
-                        statusText.contains("Prompting system installer…", ignoreCase = true)
-                    ) "Close" else "Later"
+                    if (statusText.contains("失败") ||
+                        statusText.contains("错误") ||
+                        statusText.contains("正在唤起系统安装器")
+                    ) "关闭" else "稍后"
                 )
             }
         }
@@ -803,7 +804,7 @@ fun UpdateOptionsDialog(
         title = {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text(
-                    "Update Options",
+                    "更新选项",
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -815,7 +816,7 @@ fun UpdateOptionsDialog(
                 modifier = Modifier.wrapContentHeight()
             ) {
                 Text(
-                    text = "Current version: v$currentVersion",
+                    text = "当前版本：v$currentVersion",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center,
@@ -825,7 +826,7 @@ fun UpdateOptionsDialog(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    "Update Channel:",
+                    "更新通道：",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -839,7 +840,7 @@ fun UpdateOptionsDialog(
                             contentColor = if (updateChannel == "stable") MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
                         )
                     ) {
-                        Text("Stable")
+                        Text("稳定版")
                     }
                     Button(
                         onClick = { onChannelChanged("dev") },
@@ -848,7 +849,7 @@ fun UpdateOptionsDialog(
                             contentColor = if (updateChannel == "dev") MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
                         )
                     ) {
-                        Text("Dev")
+                        Text("开发版")
                     }
                 }
 
@@ -858,7 +859,7 @@ fun UpdateOptionsDialog(
                     onClick = onCheckNow,
                     modifier = Modifier.wrapContentWidth()
                 ) {
-                    Text("Check for Updates")
+                    Text("检查更新")
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -868,7 +869,7 @@ fun UpdateOptionsDialog(
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        "Check for updates on startup",
+                        "启动时检查更新",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -881,7 +882,7 @@ fun UpdateOptionsDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onDismiss) { Text("Close") }
+            Button(onClick = onDismiss) { Text("关闭") }
         }
     )
 }

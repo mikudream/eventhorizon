@@ -1,3 +1,5 @@
+> 简体中文说明见 [README.zh-CN.md](README.zh-CN.md)。
+
 ![eventhorizon icon](https://github.com/veygax/eventhorizon/blob/main/app/src/main/ic_launcher-playstore.png)
 
 # eventhorizon

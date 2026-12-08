@@ -76,10 +76,10 @@ fun TerminalScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Root Terminal") },
+                title = { Text("Root 终端") },
                 navigationIcon = {
                     IconButton(onClick = { activity?.finish() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -117,7 +117,7 @@ fun TerminalScreen(onRunCommand: suspend (String) -> String = { cmd -> RootUtils
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(8.dp),
-                label = { Text("Enter command...") },
+                label = { Text("输入命令…") },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { executeCommand() }),
                 singleLine = true

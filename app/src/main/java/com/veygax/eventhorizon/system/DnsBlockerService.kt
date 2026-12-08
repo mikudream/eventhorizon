@@ -45,7 +45,7 @@ class DnsBlockerService : VpnService() {
         // This builder creates a VPN that routes all traffic to itself.
         // Because we never read or write packets, all traffic is dropped.
         val builder = Builder()
-            .setSession(getString(R.string.app_name) + " Kill Switch")
+            .setSession(getString(R.string.app_name) + " 断网开关")
             .addAddress("10.8.0.2", 24)
             .addRoute("0.0.0.0", 0) // Route all traffic
 
@@ -83,8 +83,8 @@ class DnsBlockerService : VpnService() {
     private fun buildNotification(): Notification {
         createNotificationChannel()
         return NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
-            .setContentTitle("EventHorizon Kill Switch")
-            .setContentText("Internet access is temporarily blocked.")
+            .setContentTitle("EventHorizon 断网开关")
+            .setContentText("网络访问已暂时被阻断")
             .setSmallIcon(R.drawable.ic_launcher_foreground) // Use a suitable icon
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
@@ -95,7 +95,7 @@ class DnsBlockerService : VpnService() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 NOTIFICATION_CHANNEL_ID,
-                "Kill Switch Service",
+                "断网开关服务",
                 NotificationManager.IMPORTANCE_LOW
             )
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
